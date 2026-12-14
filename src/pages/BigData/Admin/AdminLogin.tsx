@@ -105,7 +105,7 @@ export const AdminLogin: React.FC = () => {
           ) : (
             <div style={{ textAlign: 'center' }}>
               <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🛡️</div>
-              <h2 className="admin-login-title">Sign In with Slack</h2>
+              <h2 className="admin-login-title">Sign In</h2>
               <p className="admin-login-subtitle">
                 Administrator permissions are tied directly to your F3 RVA member profile via Slack authentication.
               </p>
@@ -115,7 +115,7 @@ export const AdminLogin: React.FC = () => {
                 className="admin-form-submit"
                 style={{ marginTop: '1rem' }}
               >
-                Sign in with Slack
+                Sign In
               </button>
             </div>
           )}

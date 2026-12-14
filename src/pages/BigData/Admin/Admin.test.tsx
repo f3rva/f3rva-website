@@ -58,7 +58,7 @@ describe('Admin Portal Components', () => {
   });
 
   describe('AdminLogin Component', () => {
-    it('renders Sign in with Slack card when unauthenticated', () => {
+    it('renders Sign In card when unauthenticated', () => {
       render(
         <MemoryRouter>
           <AuthProvider>
@@ -68,7 +68,7 @@ describe('Admin Portal Components', () => {
       );
 
       expect(screen.getByText(/Administrator Portal/i)).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Sign in with Slack/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /^Sign In$/i })).toBeInTheDocument();
     });
 
     it('renders role required notice when logged in as regular member without admin role', () => {

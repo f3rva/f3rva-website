@@ -233,7 +233,7 @@ export const ClaimAlias: React.FC = () => {
                   className="claim-alias-login-btn"
                   onClick={handleSlackLogin}
                 >
-                  Sign in with Slack
+                  Sign In
                 </button>
               </div>
             ) : (

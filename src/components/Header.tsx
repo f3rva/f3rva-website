@@ -319,9 +319,9 @@ const MainNavigationHeader: React.FC = () => {
               type="button"
               className="nav-login-btn"
               onClick={handleSlackLogin}
-              aria-label="Sign in with Slack"
+              aria-label="Sign In"
             >
-              Sign in with Slack
+              Sign In
             </button>
           )}
         </div>
@@ -484,7 +484,7 @@ const MainNavigationHeader: React.FC = () => {
                   handleSlackLogin();
                 }}
               >
-                Sign in with Slack
+                Sign In
               </button>
             )}
           </li>

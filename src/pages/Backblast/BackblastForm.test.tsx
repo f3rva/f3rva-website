@@ -64,8 +64,8 @@ describe('BackblastForm', () => {
       </AuthContext.Provider>
     );
 
-    expect(screen.getByRole('heading', { name: /sign in with slack/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /sign in with slack/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^sign in$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^sign in$/i })).toBeInTheDocument();
   });
 
   it('renders backblast form when authenticated', async () => {

@@ -334,7 +334,7 @@ export const SlackLoginModal: React.FC<SlackLoginModalProps> = ({
         <div className="slack-login-title-group">
           <FaSlack className="slack-login-header-icon" aria-hidden="true" />
           <h1 id={titleId} className="slack-login-title">
-            Sign in with Slack
+            Sign In
           </h1>
         </div>
         <button
