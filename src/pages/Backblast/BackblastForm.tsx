@@ -110,12 +110,12 @@ export const BackblastForm: React.FC = () => {
           <div className="auth-icon-wrapper">
             <FaSlack className="slack-icon" />
           </div>
-          <h1>Sign in with Slack</h1>
+          <h1>Sign In</h1>
           <p>
             You must be signed in with your F3 RVA Slack account to create or edit workout backblasts.
           </p>
           <button type="button" className="btn-slack-login" onClick={handleSlackLoginClick}>
-            <FaSlack /> Sign In with Slack
+            <FaSlack /> Sign In
           </button>
           <p className="auth-footer-note">
             Need an account? Join us at a workout or reach out on our <Link to="/schedule">weekly schedule</Link>!

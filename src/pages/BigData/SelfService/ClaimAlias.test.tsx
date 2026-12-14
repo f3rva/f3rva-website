@@ -71,7 +71,7 @@ describe('ClaimAlias Component', () => {
 
     expect(screen.getByText(/Claim Alias/i)).toBeInTheDocument();
     expect(screen.getByText('Sign in to Claim an Alias')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Sign in with Slack/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Sign In$/i })).toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.getByText('Bischoff_Old')).toBeInTheDocument();

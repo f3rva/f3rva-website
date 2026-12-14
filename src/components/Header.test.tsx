@@ -20,7 +20,7 @@ const mockAuthContext = (overrides: Partial<AuthContextType> = {}): AuthContextT
 });
 
 describe('MainNavigationHeader Component', () => {
-  it('renders branding, primary navigation links, and Sign in with Slack button when unauthenticated', () => {
+  it('renders branding, primary navigation links, and Sign In button when unauthenticated', () => {
     render(
       <AuthContext.Provider value={mockAuthContext()}>
         <MemoryRouter>
@@ -35,7 +35,7 @@ describe('MainNavigationHeader Component', () => {
     expect(screen.getAllByText('New Guy')[0]).toBeInTheDocument();
     expect(screen.getAllByText('Archives')[0]).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /Big Data/i })[0]).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /Sign in with Slack/i })[0]).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /^Sign In$/i })[0]).toBeInTheDocument();
   });
 
   it('toggles Big Data dropdown menu when clicked', () => {
