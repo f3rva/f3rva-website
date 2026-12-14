@@ -14,21 +14,11 @@ The following environment files are used (in order of precedence):
 ## Available Variables
 
 ### `VITE_API_BASE_URL`
-Base URL for API endpoints.
+Base URL for API endpoints (including Slack DM 6-digit verification code login endpoints under `/v2/auth/slack/*`).
 
 - **Local**: `http://localhost:8000` (default fallback)
 - **Development**: `https://api.dev.f3rva.org`
 - **Production**: `https://api.f3rva.org`
-
-### `VITE_SLACK_CLIENT_ID`
-Slack App Client ID for Sign in with Slack (OpenID Connect).
-
-### `VITE_SLACK_REDIRECT_URI`
-OAuth redirect URI callback endpoint (Slack requires `https://`).
-
-- **Local**: `https://localhost:3000/auth/slack/callback`
-- **Development**: `https://dev.f3rva.org/auth/slack/callback`
-- **Production**: `https://f3rva.org/auth/slack/callback`
 
 ## Usage
 

@@ -9,12 +9,11 @@ import BigDataPageHeader from '../../../components/BigDataPageHeader';
 import SEO from '../../../components/SEO';
 import PaxAutocomplete from './PaxAutocomplete';
 import { trackClaimAliasSubmit } from '../../../utils/analytics';
-import { buildSlackAuthUrl } from '../../../utils/slackAuth';
 import '../BigData.css';
 import './ClaimAlias.css';
 
 export const ClaimAlias: React.FC = () => {
-  const { isAuthenticated, isAdmin, isModerator, user, getAuthHeaders } = useAuth();
+  const { isAuthenticated, isAdmin, isModerator, user, getAuthHeaders, openLoginModal } = useAuth();
   const canModerate = Boolean(
     isAdmin || isModerator || user?.role === 'moderator' || user?.roles?.includes('moderator')
   );
@@ -72,12 +71,8 @@ export const ClaimAlias: React.FC = () => {
   }, [pendingRequests, queueFilter]);
 
   const handleSlackLogin = useCallback(() => {
-    sessionStorage.setItem('f3rva_auth_return_to', window.location.pathname);
-    const slackAuthUrl = buildSlackAuthUrl(window.location.pathname);
-    if (slackAuthUrl) {
-      window.location.href = slackAuthUrl;
-    }
-  }, []);
+    openLoginModal?.();
+  }, [openLoginModal]);
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {

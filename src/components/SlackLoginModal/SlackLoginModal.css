@@ -1,0 +1,277 @@
+.slack-login-dialog {
+  background: var(--bg-card, #ffffff);
+  color: var(--text-main, #222222);
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  width: calc(100% - 1.5rem);
+  max-width: 480px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.slack-login-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.slack-login-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.slack-login-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.slack-login-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+.slack-login-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.slack-login-header-icon {
+  font-size: 1.35rem;
+  color: #4a154b;
+  flex-shrink: 0;
+}
+
+.slack-login-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-color, #a81c1c);
+}
+
+.slack-login-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-muted, #666666);
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.slack-login-close-btn:hover:not(:disabled) {
+  color: var(--text-main, #222222);
+  background-color: #f1f5f9;
+}
+
+.slack-login-close-btn:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+.slack-login-form {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.slack-login-body {
+  padding: 1.5rem;
+}
+
+.slack-login-alert-info {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-block-end: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.slack-login-alert-error {
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-block-end: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.slack-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.slack-login-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.slack-login-hint {
+  margin: 0 0 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.slack-login-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid #64748b;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #0f172a;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.slack-login-input:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+  border-color: #0b57d0;
+}
+
+.slack-login-input[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+
+.slack-login-otp-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: max(1.35rem, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+
+.slack-login-secondary-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 0.85rem;
+}
+
+.slack-login-link-btn {
+  background: none;
+  border: none;
+  color: #1e40af;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.5rem 0.25rem;
+  min-height: 44px;
+  text-decoration: underline;
+}
+
+.slack-login-link-btn:hover:not(:disabled) {
+  color: #1e3a8a;
+}
+
+.slack-login-link-btn:disabled {
+  color: #94a3b8;
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.slack-login-link-btn:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.slack-login-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-color, #e0e0e0);
+  background-color: #fafafa;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.slack-login-btn-secondary {
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  color: #334155;
+  padding: 0.6rem 1.1rem;
+  min-height: 48px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slack-login-btn-secondary:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.slack-login-btn-primary {
+  background: var(--primary-color, #a81c1c);
+  border: none;
+  color: #ffffff;
+  padding: 0.6rem 1.25rem;
+  min-height: 48px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.slack-login-btn-primary:hover:not(:disabled) {
+  background: #8b1616;
+}
+
+.slack-login-btn-primary:disabled,
+.slack-login-btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.slack-login-btn-primary:focus-visible,
+.slack-login-btn-secondary:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .slack-login-input {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 600px) {
+  .slack-login-body {
+    padding: 1.15rem 1rem;
+  }
+
+  .slack-login-footer {
+    padding: 1rem;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  .slack-login-btn-primary,
+  .slack-login-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}

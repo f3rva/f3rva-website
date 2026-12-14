@@ -15,9 +15,8 @@ F3 RVA is part of the national F3 movement, focused on building stronger men thr
 
 ```
 src/
-├── components/          # Reusable React components (Header, Footer, RichTextEditor, LinkProfileModal, etc.)
-├── pages/               # Top-level route pages (Home, About, Schedule, Archives, BigData, Backblast, Auth)
-│   ├── Auth/            # Slack OpenID Connect callback handling
+├── components/          # Reusable React components (Header, Footer, RichTextEditor, SlackLoginModal, LinkProfileModal, etc.)
+├── pages/               # Top-level route pages (Home, About, Schedule, Archives, BigData, Backblast)
 │   ├── Backblast/       # Backblast submission & rich text editor
 │   ├── BigData/         # Big Data Analytics Hub & Admin Portal
 │   └── Archives/        # Historical backblast archive views
@@ -32,15 +31,13 @@ src/
 
 ## Environment Configuration
 
-The application connects to the **`f3rva-api`** backend service and Slack OpenID Connect using Vite environment variables. See [`ENVIRONMENT.md`](./ENVIRONMENT.md) for full details.
+The application connects to the **`f3rva-api`** backend service (including Slack DM 6-digit verification code sign-in) using Vite environment variables. See [`ENVIRONMENT.md`](./ENVIRONMENT.md) for full details.
 
 ### Available Variables
 * **`VITE_API_BASE_URL`**: Base URL for all backend endpoints (workouts, members, auth, reports).
   * **Local Dev Default**: `http://localhost:8000`
   * **Development / Staging**: `https://api.dev.f3rva.org`
   * **Production**: `https://api.f3rva.org`
-* **`VITE_SLACK_CLIENT_ID`**: Slack App Client ID for Sign in with Slack (OpenID Connect).
-* **`VITE_SLACK_REDIRECT_URI`**: OAuth redirect URI callback (e.g. `http://localhost:3000/auth/slack/callback` or `https://f3rva.org/auth/slack/callback`).
 
 ### Local Development Overrides
 To point your local dev server to a local API instance, create a `.env.development.local` file (ignored by Git):

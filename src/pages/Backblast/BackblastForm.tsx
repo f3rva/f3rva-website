@@ -2,7 +2,6 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useBackblastForm } from '../../hooks/useBackblastForm';
-import { buildSlackAuthUrl } from '../../utils/slackAuth';
 import { formatDisplayDate, getDateFromString } from '../../utils/dateUtils';
 import RichTextEditor from '../../components/RichTextEditor';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
@@ -27,7 +26,7 @@ import './BackblastForm.css';
 export const BackblastForm: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const workoutId = id ? parseInt(id, 10) : undefined;
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user, openLoginModal } = useAuth();
 
   const {
     formData,
@@ -97,13 +96,7 @@ export const BackblastForm: React.FC = () => {
   }, [formData.fngs, members, originalFngs]);
 
   const handleSlackLoginClick = () => {
-    sessionStorage.setItem('f3rva_auth_return_to', window.location.pathname);
-    const slackAuthUrl = buildSlackAuthUrl(window.location.pathname);
-    if (slackAuthUrl) {
-      window.location.href = slackAuthUrl;
-    } else {
-      alert('Slack Client ID is not configured in this environment.');
-    }
+    openLoginModal?.();
   };
 
   if (!isAuthenticated) {

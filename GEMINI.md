@@ -78,8 +78,10 @@ src/
 │   ├── Footer.tsx              # Site footer & regional links
 │   ├── Layout.tsx              # Main shell layout container
 │   ├── LegacyRedirects/        # URL query-param parser & redirect engine
+│   ├── LinkProfileModal/       # First-time Slack-to-F3 member profile link confirmation dialog
 │   ├── LoadingSpinner/         # Accessible loading animation fallback
 │   ├── Pagination/             # Reusable pagination controls
+│   ├── SlackLoginModal/        # Native <dialog> Slack DM 6-digit verification code sign-in modal
 │   └── SEO.tsx                 # Dynamic title, OpenGraph, & canonical meta tags
 ├── pages/                      # Page components (Route endpoints)
 │   ├── Home/                   # Landing page
@@ -127,7 +129,8 @@ AI agents MUST adhere unconditionally to client-side security standards across a
 ### C. JSON-LD / Script Injection Defense
 * When injecting Schema.org JSON-LD scripts via [`SEO.tsx`](file:///Users/bbischoff/dev/f3/f3rva-website/src/components/SEO.tsx), always encode via [`sanitizeJSON()`](file:///Users/bbischoff/dev/f3/f3rva-website/src/utils/sanitizer.ts#L40-L42) to escape `<` characters (`\u003c`), preventing script breakout exploits.
 
-### D. JWT Authentication & Admin Token Security
+### D. JWT Authentication & Slack DM Verification Security
+* **In-Place Slack DM OTP Flow:** Member and administrator sign-in runs inside [`SlackLoginModal`](file:///Users/bbischoff/dev/f3/f3rva-website/src/components/SlackLoginModal/SlackLoginModal.tsx) (`POST /v2/auth/slack/request-code` and `POST /v2/auth/slack/verify-code`) without navigating to `slack.com` (avoiding mobile Universal Link / App Link loops), seamlessly handing off first-time users to [`LinkProfileModal`](file:///Users/bbischoff/dev/f3/f3rva-website/src/components/LinkProfileModal/LinkProfileModal.tsx).
 * **Storage Isolation:** Tokens are stored in browser storage and managed exclusively through [`AuthContext`](file:///Users/bbischoff/dev/f3/f3rva-website/src/context/AuthContext.tsx).
 * **Expiration Sentinel:** The application validates token expiration timestamps periodically and on window focus (`visibilitychange`). Expired tokens are immediately cleared.
 * **Header Authorization:** Admin API mutations (`f3rva-api`) must use `Authorization: Bearer <token>` supplied via `getAuthHeaders()`. Never expose tokens in query parameters.
