@@ -1,7 +1,6 @@
 import React from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../../../hooks/useAuth';
-import { buildSlackAuthUrl } from '../../../utils/slackAuth';
 import BigDataPageHeader from '../../../components/BigDataPageHeader';
 import SEO from '../../../components/SEO';
 import { sanitizeRedirectPath } from '../../../utils/validation';
@@ -9,7 +8,8 @@ import '../BigData.css';
 import './Admin.css';
 
 export const AdminLogin: React.FC = () => {
-  const { isAuthenticated, isAdmin, isModerator, user, adminUsername, logout } = useAuth();
+  const { isAuthenticated, isAdmin, isModerator, user, adminUsername, logout, openLoginModal } =
+    useAuth();
   const canModerate = Boolean(
     isAdmin || isModerator || user?.role === 'moderator' || user?.roles?.includes('moderator')
   );
@@ -19,11 +19,7 @@ export const AdminLogin: React.FC = () => {
   const from = sanitizeRedirectPath(rawFrom);
 
   const handleSlackLogin = () => {
-    sessionStorage.setItem('f3rva_auth_return_to', from);
-    const slackAuthUrl = buildSlackAuthUrl(from);
-    if (slackAuthUrl) {
-      window.location.href = slackAuthUrl;
-    }
+    openLoginModal?.();
   };
 
   return (

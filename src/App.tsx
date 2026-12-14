@@ -34,7 +34,6 @@ const AdminAliasRequests = lazy(() => import('./pages/BigData/Admin/AdminAliasRe
 const AdminManagePax = lazy(() => import('./pages/BigData/Admin/AdminManagePax'));
 const AdminManageRoles = lazy(() => import('./pages/BigData/Admin/AdminManageRoles'));
 const BackblastForm = lazy(() => import('./pages/Backblast/BackblastForm'));
-const SlackCallback = lazy(() => import('./pages/Auth/SlackCallback'));
 
 import {
   PaxParamRedirect,
@@ -80,9 +79,6 @@ const App: React.FC = () => {
                 {/* Backblast Publishing & Editing */}
                 <Route path="/backblast/new" element={<BackblastForm />} />
                 <Route path="/backblast/edit/:id" element={<BackblastForm />} />
-
-                {/* Slack OAuth Callback */}
-                <Route path="/auth/slack/callback" element={<SlackCallback />} />
 
                 {/* Big Data Public Routes */}
                 <Route path="/bigdata" element={<BigDataHub />} />

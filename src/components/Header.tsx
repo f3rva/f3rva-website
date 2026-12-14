@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { buildSlackAuthUrl } from '../utils/slackAuth';
 import './Header.css';
 
 /**
@@ -19,7 +18,8 @@ const MainNavigationHeader: React.FC = () => {
   const dropdownRef = useRef<HTMLLIElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
-  const { isAuthenticated, isAdmin, isModerator, user, adminUsername, logout } = useAuth();
+  const { isAuthenticated, isAdmin, isModerator, user, adminUsername, logout, openLoginModal } =
+    useAuth();
   const canModerate = Boolean(
     isAdmin || isModerator || user?.role === 'moderator' || user?.roles?.includes('moderator')
   );
@@ -49,13 +49,7 @@ const MainNavigationHeader: React.FC = () => {
   };
 
   const handleSlackLogin = (): void => {
-    sessionStorage.setItem('f3rva_auth_return_to', window.location.pathname);
-    const slackAuthUrl = buildSlackAuthUrl(window.location.pathname);
-    if (slackAuthUrl) {
-      window.location.href = slackAuthUrl;
-    } else {
-      navigate('/backblast/new');
-    }
+    openLoginModal?.();
   };
 
   // Lock body scroll when mobile drawer is open

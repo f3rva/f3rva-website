@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { AuthUserProfile } from '../types/bigdata';
+import { SlackLoginModal } from '../components/SlackLoginModal';
 
 export interface AuthContextType {
   token: string | null;
@@ -14,6 +15,8 @@ export interface AuthContextType {
   loginWithToken: (token: string, expiresIn: number, user: AuthUserProfile) => void;
   logout: () => void;
   getAuthHeaders: () => Record<string, string>;
+  openLoginModal?: () => void;
+  closeLoginModal?: () => void;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -32,6 +35,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [expiresAt, setExpiresAt] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
+
+  const openLoginModal = useCallback(() => {
+    setIsLoginModalOpen(true);
+  }, []);
+
+  const closeLoginModal = useCallback(() => {
+    setIsLoginModalOpen(false);
+  }, []);
 
   const logout = useCallback(() => {
     setToken(null);
@@ -197,9 +209,34 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       loginWithToken,
       logout,
       getAuthHeaders,
+      openLoginModal,
+      closeLoginModal,
     }),
-    [token, isAuthenticated, isAdmin, isModerator, user, adminUsername, loading, error, loginWithToken, logout, getAuthHeaders]
+    [
+      token,
+      isAuthenticated,
+      isAdmin,
+      isModerator,
+      user,
+      adminUsername,
+      loading,
+      error,
+      loginWithToken,
+      logout,
+      getAuthHeaders,
+      openLoginModal,
+      closeLoginModal,
+    ]
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+      <SlackLoginModal
+        isOpen={isLoginModalOpen}
+        onClose={closeLoginModal}
+        onLoginSuccess={loginWithToken}
+      />
+    </AuthContext.Provider>
+  );
 };

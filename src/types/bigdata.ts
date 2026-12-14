@@ -182,18 +182,42 @@ export interface AuthUserProfile {
 }
 
 /**
- * Raw Slack user identity details returned by OAuth OIDC exchange.
+ * Raw Slack user identity details resolved during Slack authentication.
  */
 export interface SlackUserProfile {
   slackUserId: string;
   slackTeamId: string;
   displayName: string;
-  realName: string;
+  realName?: string | null;
+  email?: string | null;
+}
+
+/**
+ * Request payload to dispatch a 6-digit login verification code via Slack DM.
+ */
+export interface SlackCodeRequest {
   email: string;
 }
 
 /**
- * Slack OAuth authentication response.
+ * Response returned after requesting a Slack DM verification code.
+ */
+export interface SlackCodeSentResponse {
+  message: string;
+  expiresIn: number;
+  resendCooldownSeconds: number;
+}
+
+/**
+ * Request payload to verify a 6-digit Slack DM login code.
+ */
+export interface SlackCodeVerifyRequest {
+  email: string;
+  code: string;
+}
+
+/**
+ * Slack authentication response (returned by verify-code and confirm-link).
  */
 export interface SlackAuthResponse {
   isLinked: boolean;
